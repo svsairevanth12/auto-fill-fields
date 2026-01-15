@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create PNG Icons</title>
+</head>
+<body>
+  <h1>Creating PNG icons...</h1>
+  <div id="status"></div>
+  <script>
+    // This will auto-download the PNG files
+    function createAndDownload(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const r = size * 0.2;
+      
+      // Background gradient
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#8b5cf6');
+      grad.addColorStop(0.5, '#6366f1');
+      grad.addColorStop(1, '#4f46e5');
+      
+      // Rounded rect
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(size - r, 0);
+      ctx.quadraticCurveTo(size, 0, size, r);
+      ctx.lineTo(size, size - r);
+      ctx.quadraticCurveTo(size, size, size - r, size);
+      ctx.lineTo(r, size);
+      ctx.quadraticCurveTo(0, size, 0, size - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      
+      // Graduation cap
+      ctx.fillStyle = 'white';
+      ctx.strokeStyle = 'white';
+      const cx = size / 2;
+      const cy = size / 2;
+      
+      if (size >= 48) {
+        const capWidth = size * 0.6;
+        const capHeight = size * 0.14;
+        const topY = cy - size * 0.08;
+        
+        ctx.beginPath();
+        ctx.moveTo(cx, topY - capHeight);
+        ctx.lineTo(cx + capWidth/2, topY + capHeight*0.3);
+        ctx.lineTo(cx, topY + capHeight);
+        ctx.lineTo(cx - capWidth/2, topY + capHeight*0.3);
+        ctx.closePath();
+        ctx.fill();
+        
+        ctx.beginPath();
+        ctx.arc(cx, topY + capHeight*0.2, size * 0.045, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.lineWidth = size * 0.025;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx, topY + capHeight*0.2);
+        ctx.quadraticCurveTo(cx + capWidth * 0.25, topY + capHeight * 1.5, cx + capWidth * 0.3, topY + capHeight * 3);
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.arc(cx + capWidth * 0.3, topY + capHeight * 3.2, size * 0.05, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 4);
+        ctx.lineTo(cx + 6, cy);
+        ctx.lineTo(cx, cy + 2);
+        ctx.lineTo(cx - 6, cy);
+        ctx.closePath();
+        ctx.fill();
+        
+        ctx.lineWidth = 1.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + 4, cy + 5);
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.arc(cx + 4, cy + 6, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      
+      // Download
+      const link = document.createElement('a');
+      link.download = `icon${size}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      
+      return canvas.toDataURL('image/png');
+    }
+    
+    // Create all icons
+    setTimeout(() => createAndDownload(16), 100);
+    setTimeout(() => createAndDownload(48), 300);
+    setTimeout(() => createAndDownload(128), 500);
+    
+    document.getElementById('status').innerHTML = '<p>Icons downloaded! Move them to the icons folder and reload the extension.</p>';
+  </script>
+</body>
+</html>

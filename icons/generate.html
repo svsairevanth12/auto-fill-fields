@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🎓 UniApply AI - Generate Icons</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { 
+      font-family: 'Segoe UI', Arial, sans-serif; 
+      padding: 40px; 
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      min-height: 100vh;
+    }
+    h1 { 
+      color: #a78bfa; 
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .instructions { 
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      padding: 24px; 
+      border-radius: 16px; 
+      margin-bottom: 30px;
+    }
+    .instructions h2 {
+      margin-top: 0;
+      color: #c4b5fd;
+    }
+    .instructions ol { 
+      margin: 10px 0; 
+      padding-left: 24px;
+      line-height: 1.8;
+    }
+    .icon-grid { 
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 30px 0;
+    }
+    .icon-box { 
+      text-align: center;
+      background: rgba(255,255,255,0.05);
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .icon-box:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(139, 92, 246, 0.5);
+    }
+    canvas { 
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .filename {
+      display: block;
+      margin-top: 16px;
+      color: #a78bfa;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .size {
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .download-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+    }
+    .success {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 16px 24px;
+      border-radius: 12px;
+      margin-top: 24px;
+      display: none;
+    }
+    .success.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎓 UniApply AI - Icon Generator</h1>
+    
+    <div class="instructions">
+      <h2>📥 How to Save Icons</h2>
+      <ol>
+        <li><strong>Right-click</strong> on each icon image below</li>
+        <li>Select <strong>"Save image as..."</strong></li>
+        <li>Save to the <code>smart-autofill-extension/icons/</code> folder</li>
+        <li>Use the <strong>exact filename</strong> shown (icon16.png, icon48.png, icon128.png)</li>
+      </ol>
+      <p style="margin-top: 16px; color: #fbbf24;">⚠️ Make sure to save all 3 icons before loading the extension!</p>
+    </div>
+
+    <div class="icon-grid">
+      <div class="icon-box">
+        <canvas id="c16" width="16" height="16"></canvas>
+        <span class="filename">icon16.png</span>
+        <span class="size">16 × 16 pixels</span>
+        <a class="download-btn" download="icon16.png" id="d16">💾 Download</a>
+      </div>
+      <div class="icon-box">
+        <canvas id="c48" width="48" height="48"></canvas>
+        <span class="filename">icon48.png</span>
+        <span class="size">48 × 48 pixels</span>
+        <a class="download-btn" download="icon48.png" id="d48">💾 Download</a>
+      </div>
+      <div class="icon-box">
+        <canvas id="c128" width="128" height="128"></canvas>
+        <span class="filename">icon128.png</span>
+        <span class="size">128 × 128 pixels</span>
+        <a class="download-btn" download="icon128.png" id="d128">💾 Download</a>
+      </div>
+    </div>
+
+    <div class="success" id="success">
+      ✅ Icons downloaded! Now reload the extension in <code>chrome://extensions</code>
+    </div>
+  </div>
+
+  <script>
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      const r = size * 0.2;
+      
+      // Clear
+      ctx.clearRect(0, 0, size, size);
+      
+      // Background gradient (purple to indigo - university colors)
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#8b5cf6');   // Purple
+      grad.addColorStop(0.5, '#6366f1'); // Indigo
+      grad.addColorStop(1, '#4f46e5');   // Deep indigo
+      
+      // Rounded rectangle background
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.lineTo(size - r, 0);
+      ctx.quadraticCurveTo(size, 0, size, r);
+      ctx.lineTo(size, size - r);
+      ctx.quadraticCurveTo(size, size, size - r, size);
+      ctx.lineTo(r, size);
+      ctx.quadraticCurveTo(0, size, 0, size - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      
+      // Subtle shine effect
+      const shine = ctx.createLinearGradient(0, 0, 0, size * 0.5);
+      shine.addColorStop(0, 'rgba(255,255,255,0.15)');
+      shine.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = shine;
+      ctx.fill();
+      
+      // Draw graduation cap icon
+      ctx.fillStyle = 'white';
+      ctx.strokeStyle = 'white';
+      
+      const cx = size / 2;
+      const cy = size / 2;
+      
+      if (size >= 48) {
+        // Detailed graduation cap for larger sizes
+        const capWidth = size * 0.6;
+        const capHeight = size * 0.14;
+        const topY = cy - size * 0.08;
+        
+        // Cap top (diamond/mortarboard shape)
+        ctx.beginPath();
+        ctx.moveTo(cx, topY - capHeight);           // Top point
+        ctx.lineTo(cx + capWidth/2, topY + capHeight*0.3);  // Right
+        ctx.lineTo(cx, topY + capHeight);           // Bottom
+        ctx.lineTo(cx - capWidth/2, topY + capHeight*0.3);  // Left
+        ctx.closePath();
+        ctx.fill();
+        
+        // Center button
+        ctx.beginPath();
+        ctx.arc(cx, topY + capHeight*0.2, size * 0.045, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Tassel string
+        ctx.lineWidth = size * 0.025;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx, topY + capHeight*0.2);
+        ctx.quadraticCurveTo(
+          cx + capWidth * 0.25, topY + capHeight * 1.5,
+          cx + capWidth * 0.3, topY + capHeight * 3
+        );
+        ctx.stroke();
+        
+        // Tassel end (decorative)
+        ctx.beginPath();
+        ctx.arc(cx + capWidth * 0.3, topY + capHeight * 3.2, size * 0.05, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Small lines for tassel fringe
+        ctx.lineWidth = size * 0.015;
+        for (let i = -2; i <= 2; i++) {
+          ctx.beginPath();
+          ctx.moveTo(cx + capWidth * 0.3 + i * size * 0.015, topY + capHeight * 3.3);
+          ctx.lineTo(cx + capWidth * 0.3 + i * size * 0.02, topY + capHeight * 3.8);
+          ctx.stroke();
+        }
+        
+      } else {
+        // Simplified icon for 16px
+        // Simple diamond shape
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 4);
+        ctx.lineTo(cx + 6, cy);
+        ctx.lineTo(cx, cy + 2);
+        ctx.lineTo(cx - 6, cy);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Simple tassel
+        ctx.lineWidth = 1.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + 4, cy + 5);
+        ctx.stroke();
+        
+        // Tassel end dot
+        ctx.beginPath();
+        ctx.arc(cx + 4, cy + 6, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    
+    // Generate all icons
+    [16, 48, 128].forEach(size => {
+      const canvas = document.getElementById('c' + size);
+      drawIcon(canvas, size);
+      
+      // Set download link
+      const link = document.getElementById('d' + size);
+      link.href = canvas.toDataURL('image/png');
+      
+      // Track downloads
+      link.addEventListener('click', () => {
+        setTimeout(() => {
+          document.getElementById('success').classList.add('show');
+        }, 500);
+      });
+    });
+  </script>
+</body>
+</html>
